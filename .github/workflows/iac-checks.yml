@@ -1,0 +1,21 @@
+name: IaC checks
+
+# Lint, security and org policy for this repo's SAM/CloudFormation templates and
+# Terraform (JNET-3054): cfn-lint, tflint and Checkov, with the org rules at the
+# version pinned below. Blocking findings fail the job; the rest are in its summary.
+# Accepted findings go in .iac-exceptions.yaml, each with a reason and an owner.
+# Rules and exceptions format:
+# https://github.com/JNet-Platform-Foundry/.github/tree/v0.2.0/actions/iac-checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  iac:
+    uses: JNet-Platform-Foundry/.github/.github/workflows/iac-checks.yml@v0.2.0
