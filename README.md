@@ -76,4 +76,4 @@ modules. A blocking finding (public data store, unencrypted store, wildcard IAM,
 unsupported Lambda runtime, lint error) fails the check; everything else is listed in
 its job summary. A finding you accept goes in `.iac-exceptions.yaml` with a `reason`
 and an `owner`. The rules and their versions:
-[JNet-Platform-Foundry/.github `actions/iac-checks`](https://github.com/JNet-Platform-Foundry/.github/tree/v0.2.0/actions/iac-checks).
+[JNet-Platform-Foundry/.github `actions/iac-checks`](https://github.com/JNet-Platform-Foundry/.github/tree/v0.2.1/actions/iac-checks).

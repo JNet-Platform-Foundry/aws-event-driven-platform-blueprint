@@ -5,7 +5,7 @@ name: IaC checks
 # version pinned below. Blocking findings fail the job; the rest are in its summary.
 # Accepted findings go in .iac-exceptions.yaml, each with a reason and an owner.
 # Rules and exceptions format:
-# https://github.com/JNet-Platform-Foundry/.github/tree/v0.2.0/actions/iac-checks
+# https://github.com/JNet-Platform-Foundry/.github/tree/v0.2.1/actions/iac-checks
 
 on:
   pull_request:
@@ -18,4 +18,4 @@ permissions:
 
 jobs:
   iac:
-    uses: JNet-Platform-Foundry/.github/.github/workflows/iac-checks.yml@v0.2.0
+    uses: JNet-Platform-Foundry/.github/.github/workflows/iac-checks.yml@v0.2.1
