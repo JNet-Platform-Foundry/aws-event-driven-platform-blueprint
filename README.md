@@ -77,3 +77,18 @@ unsupported Lambda runtime, lint error) fails the check; everything else is list
 its job summary. A finding you accept goes in `.iac-exceptions.yaml` with a `reason`
 and an `owner`. The rules and their versions:
 [JNet-Platform-Foundry/.github `actions/iac-checks`](https://github.com/JNet-Platform-Foundry/.github/tree/v0.2.1/actions/iac-checks).
+
+## Secrets: optional pre-commit hook
+
+CI blocks a committed secret on every PR (the Secret Scan job, gitleaks). To catch it
+before it ever leaves your machine, install the hook this repo ships in
+`.pre-commit-config.yaml`:
+
+```bash
+pip install pre-commit   # or: brew install pre-commit
+pre-commit install
+```
+
+From then on, `git commit` runs `gitleaks git --pre-commit --redact --staged` over what
+you staged and refuses the commit on a finding. It is optional and per clone; CI is the
+gate. A reviewed false positive goes in `.gitleaksignore` by fingerprint.
