@@ -1,0 +1,12 @@
+# Accepted infrastructure findings, read by the IaC checks workflow (JNET-3054).
+# Every entry needs a reason and an owner; an entry without either fails the check.
+# An entry that matches nothing is reported, so remove it once the finding is fixed.
+#
+# exceptions:
+#   - check: CKV_AWS_63                      # glob over the check id
+#     resource: AWS::IAM::Role.DeployRole    # optional glob over the resource
+#     path: template.yaml                    # optional glob over the file
+#     reason: Why this is acceptable here.
+#     owner: platform-team
+#     expires: 2027-06-30                    # optional
+exceptions: []

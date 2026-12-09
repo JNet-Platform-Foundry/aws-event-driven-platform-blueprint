@@ -66,3 +66,14 @@ the tenant repository; carry over what applies, as a reviewed pull request.
 
 Apache-2.0, see [LICENSE](LICENSE). A rendered tenant repository is private and carries
 no licence.
+
+## Infrastructure checks
+
+Every pull request and every push to the default branch runs **IaC checks**
+(`.github/workflows/iac-checks.yml`): cfn-lint and tflint for lint, and Checkov for
+security and the org policy, over the SAM/CloudFormation templates and the Terraform
+modules. A blocking finding (public data store, unencrypted store, wildcard IAM,
+unsupported Lambda runtime, lint error) fails the check; everything else is listed in
+its job summary. A finding you accept goes in `.iac-exceptions.yaml` with a `reason`
+and an `owner`. The rules and their versions:
+[JNet-Platform-Foundry/.github `actions/iac-checks`](https://github.com/JNet-Platform-Foundry/.github/tree/v0.2.1/actions/iac-checks).
